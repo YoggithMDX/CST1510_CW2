@@ -1,0 +1,4 @@
+alice,$2b$12$GM50EArgxGnsAiLjpDQ2O.r64Hky9hbTx846S4mmmYvgp4m7jinAW
+alice,$2b$12$fvXfjlyaao3MrIyT2oVHhueaVZQt3Cpg6IBw9vXHvSNrGKeNYIMhS
+ben,$2b$12$9PnRrQnXGdodfhbcU9053eg7uPm3pBRQd7JySHEk6N/AaSffpq05m
+dana,$2b$12$oZx2wnKlcCXzX6RFYp8iW.0CsIVoJWSuBb0v0vfINPpTvJMvlD3qm
