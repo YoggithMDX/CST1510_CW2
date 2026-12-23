@@ -6,6 +6,8 @@ Run them from the CST1510_CW2 folder:  python -m pytest
 
 import pandas as pd
 
+from fetch_data import CovidData
+
 from app_model.ai import ask_ai, build_data_summary
 from app_model.db import connect_database
 from app_model.records import add_record, count_records, delete_record, get_all_records, search_records, update_record
@@ -122,3 +124,25 @@ def test_short_password_is_refused(tmp_path):
     conn = make_db(tmp_path)
     ok, message = register_user(conn, "yoggith", "short")
     assert ok is False and "8 characters" in message
+
+
+# ---- the CovidData class (fetch_data.py) - no internet needed ----------------------
+
+def test_clean_keeps_columns_and_drops_missing_cases(tmp_path):
+    covid = CovidData("not-used-in-this-test", tmp_path / "raw.csv")
+    covid.df = pd.DataFrame({
+        "country": ["A", "B"], "countryInfo_iso3": ["AAA", "BBB"], "continent": ["Asia", "Europe"],
+        "population": [10, 20], "cases": [5, None], "deaths": [1, 2], "recovered": [1, 2],
+        "tests": [3, 4], "flag": ["x", "y"],
+    })
+    covid.clean()
+    assert len(covid.df) == 1                  # row B had no cases, so it is dropped
+    assert "iso3" in covid.df.columns          # renamed
+    assert "flag" not in covid.df.columns      # extra column removed
+
+
+def test_save_writes_the_csv(tmp_path):
+    covid = CovidData("not-used-in-this-test", tmp_path / "DATA" / "raw.csv")
+    covid.df = pd.DataFrame({"country": ["A"], "cases": [5]})
+    covid.save()
+    assert pd.read_csv(tmp_path / "DATA" / "raw.csv").shape == (1, 2)
